@@ -1,0 +1,6 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type":"Feature","geometry":{"type":"Point","coordinates":[36.2765,33.5138]},"properties":{"name":"Conflict A","time":"2026-05-20T10:00:00Z"} }
+  ]
+}

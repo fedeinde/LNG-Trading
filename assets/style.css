@@ -1,0 +1,607 @@
+body {
+  margin: 0;
+  background: #05070a;
+  color: #c9d1d9;
+  font-family: monospace;
+}
+
+#topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #0b1220;
+  border-bottom: 1px solid #1f2a37;
+  font-size: 12px;
+  height: 42px;
+}
+
+#logo {
+  color: #00ff9a;
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+#layout {
+  display: grid;
+  grid-template-columns: 320px 1fr 280px;
+  gap: 10px;
+  padding: 10px;
+  height: calc(100vh - 62px);
+  box-sizing: border-box;
+}
+
+.panel {
+  border: 1px solid #1f2a37;
+  padding: 10px;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #1f2a37 transparent;
+}
+
+.panel::-webkit-scrollbar { width: 4px; }
+.panel::-webkit-scrollbar-track { background: transparent; }
+.panel::-webkit-scrollbar-thumb { background: #1f2a37; border-radius: 2px; }
+
+h2 {
+  font-size: 11px;
+  color: #6ee7ff;
+  margin: 0 0 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+h2.section-divider {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #1f2a37;
+}
+
+.src-badge {
+  font-size: 9px;
+  color: #4b5563;
+  background: #0d1520;
+  border: 1px solid #1f2a37;
+  padding: 1px 5px;
+  letter-spacing: 1px;
+}
+
+.live-badge {
+  font-size: 9px;
+  color: #2ecc71;
+  animation: pulse-live 2s infinite;
+  letter-spacing: 1px;
+}
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── BENCHMARK CARDS ─────────────────────────────────────────── */
+
+#benchmarkCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.bench-card {
+  background: #0b0f14;
+  border: 1px solid #1f2a37;
+  border-top: 2px solid #1f2a37;
+  padding: 7px 6px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.bench-card:hover {
+  border-color: #2a3a4a;
+  border-top-color: #6ee7ff66;
+}
+
+.bench-card.selected {
+  border-top-color: #6ee7ff;
+  background: #0d1520;
+}
+
+.bench-code {
+  font-size: 11px;
+  font-weight: bold;
+  color: #6ee7ff;
+  letter-spacing: 1px;
+  margin-bottom: 1px;
+}
+
+.bench-name {
+  font-size: 8px;
+  color: #4b5563;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bench-price {
+  font-size: 15px;
+  font-weight: bold;
+  color: #e6edf3;
+  line-height: 1.1;
+}
+
+.bench-unit {
+  font-size: 8px;
+  color: #4b5563;
+  margin-bottom: 3px;
+}
+
+.bench-chg {
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.price-up { color: #2ecc71; }
+.price-dn { color: #ff3b3b; }
+
+/* ── CHART TABS ──────────────────────────────────────────────── */
+
+#chartTabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.tab-btn {
+  background: #0b0f14;
+  border: 1px solid #1f2a37;
+  color: #4b5563;
+  font-family: monospace;
+  font-size: 10px;
+  padding: 3px 10px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tab-btn:hover { color: #c9d1d9; border-color: #2a3a4a; }
+.tab-btn.active { background: #0d1520; border-color: #6ee7ff; color: #6ee7ff; }
+
+/* ── CHART LEGEND ────────────────────────────────────────────── */
+
+.chart-legend {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.legend-item {
+  font-size: 9px;
+  color: #4b5563;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-item::before { content: ''; display: inline-block; }
+.legend-hist::before { width: 18px; height: 2px; background: #ff3b3b; }
+.legend-spot::before { width: 8px; height: 8px; border-radius: 50%; background: #4a9eff; }
+.legend-fwd::before  { width: 18px; height: 2px; background: #2ecc71; }
+
+#chartWrap {
+  height: 200px;
+  position: relative;
+}
+
+/* ── NEWS / RISK CARDS ───────────────────────────────────────── */
+
+.card {
+  border-left: 4px solid #444;
+  padding: 8px;
+  margin-bottom: 8px;
+  background: #0b0f14;
+}
+
+.title { font-size: 12px; font-weight: bold; }
+.small { font-size: 11px; opacity: 0.7; }
+
+.red    { border-left-color: #ff3b3b; }
+.orange { border-left-color: #ff7a18; }
+.yellow { border-left-color: #ffcc00; }
+.green  { border-left-color: #2ecc71; }
+
+/* ── EU GAS STORAGE ──────────────────────────────────────────── */
+
+#euStorageSection {
+  margin-top: 4px;
+}
+
+.storage-summary {
+  background: #0b0f14;
+  border: 1px solid #1f2a37;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.storage-total-pct {
+  font-size: 22px;
+  font-weight: bold;
+  color: #e6edf3;
+  line-height: 1;
+}
+
+.storage-total-label {
+  font-size: 9px;
+  color: #4b5563;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.storage-total-vol {
+  font-size: 10px;
+  color: #8aa5c7;
+  flex: 1;
+}
+
+.storage-status {
+  font-size: 9px;
+  padding: 2px 6px;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.storage-status.ok       { color: #2ecc71; border: 1px solid #2ecc7155; }
+.storage-status.warn     { color: #ffd166; border: 1px solid #ffd16655; }
+.storage-status.critical { color: #ff3b3b; border: 1px solid #ff3b3b55; }
+
+.storage-bar-wrap {
+  margin-bottom: 7px;
+}
+
+.storage-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #8aa5c7;
+  margin-bottom: 3px;
+}
+
+.storage-label .s-country { color: #c9d1d9; }
+
+.storage-bar-bg {
+  background: #0d1520;
+  height: 7px;
+  position: relative;
+  border: 1px solid #1a2535;
+}
+
+.storage-bar-fill {
+  height: 100%;
+  transition: width 0.6s ease;
+}
+
+.storage-bar-target {
+  position: absolute;
+  top: -3px;
+  height: 13px;
+  width: 2px;
+  background: #ffd166;
+  opacity: 0.7;
+}
+
+.storage-bar-fill.fill-low    { background: linear-gradient(90deg, #ff3b3b, #ff6b6b); }
+.storage-bar-fill.fill-medium { background: linear-gradient(90deg, #ffd166, #ffb020); }
+.storage-bar-fill.fill-good   { background: linear-gradient(90deg, #2ecc71, #4da3ff); }
+
+/* ── 3D GLOBE ────────────────────────────────────────────────── */
+
+#globeSection {
+  flex-shrink: 0;
+}
+
+#globe-container {
+  width: 100%;
+  height: 440px;
+  background: #020c18;
+  border: 1px solid #1a2a3d;
+  position: relative;
+  overflow: hidden;
+}
+
+#globe-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #4b5563;
+  letter-spacing: 3px;
+  z-index: 5;
+}
+
+#globe-legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 4px 4px;
+  font-size: 9px;
+  color: #4b5563;
+  align-items: center;
+}
+
+.glg-item { letter-spacing: 0.5px; }
+.glg-red    { color: #ff4444; }
+.glg-orange { color: #ff8800; }
+.glg-yellow { color: #ffcc00; }
+.glg-green  { color: #2ecc71; }
+.glg-drag   { margin-left: auto; color: #2a3a50; font-size: 9px; letter-spacing: 1px; }
+
+/* ── COMMODITIES FILTER ──────────────────────────────────────── */
+
+#commoditiesFilter {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.cat-btn {
+  background: #0b0f14;
+  border: 1px solid #1f2a37;
+  color: #4b5563;
+  font-family: monospace;
+  font-size: 9px;
+  padding: 3px 8px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: color 0.15s, border-color 0.15s;
+  text-transform: uppercase;
+}
+
+.cat-btn:hover  { color: #c9d1d9; border-color: #2a3a4a; }
+.cat-btn.active { background: #0d1520; border-color: #6ee7ff; color: #6ee7ff; }
+
+/* ── COMMODITIES CARDS ───────────────────────────────────────── */
+
+.comm-card {
+  border-left: 3px solid #1f2a37;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  background: #0b0f14;
+  border-top: 1px solid #0d1520;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+  transition: border-left-color 0.15s;
+}
+
+.comm-card:hover { border-left-color: #6ee7ff44; }
+
+.comm-card-title {
+  font-size: 11px;
+  font-weight: bold;
+  color: #e6edf3;
+  line-height: 1.3;
+  grid-column: 1 / -1;
+}
+
+.comm-card-summary {
+  font-size: 10px;
+  color: #6b7d94;
+  line-height: 1.4;
+  grid-column: 1;
+}
+
+.comm-card-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  grid-column: 2;
+}
+
+.comm-cat {
+  font-size: 8px;
+  padding: 1px 5px;
+  letter-spacing: 1px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.comm-cat.OIL         { color: #f97316; border: 1px solid #f9731633; }
+.comm-cat.GAS         { color: #4da3ff; border: 1px solid #4da3ff33; }
+.comm-cat.MACRO       { color: #a78bfa; border: 1px solid #a78bfa33; }
+.comm-cat.GEOPOLITICS { color: #ff6b6b; border: 1px solid #ff6b6b33; }
+.comm-cat.POLICY      { color: #ffd166; border: 1px solid #ffd16633; }
+.comm-cat.AGRI        { color: #2ecc71; border: 1px solid #2ecc7133; }
+.comm-cat.METALS      { color: #34d399; border: 1px solid #34d39933; }
+.comm-cat.DEMAND      { color: #8aa5c7; border: 1px solid #8aa5c733; }
+
+.comm-age {
+  font-size: 8px;
+  color: #2a3a50;
+  white-space: nowrap;
+}
+
+.comm-impact {
+  font-size: 9px;
+  font-weight: bold;
+}
+
+.comm-impact.imp-critical { color: #ff3b3b; }
+.comm-impact.imp-high     { color: #ff8800; }
+.comm-impact.imp-medium   { color: #ffcc00; }
+.comm-impact.imp-low      { color: #2ecc71; }
+
+/* ── HYDROCARBONS ────────────────────────────────────────────── */
+
+#hydrocarbonsContent {
+  font-size: 10px;
+}
+
+.hydro-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.hydro-summary-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.hydro-kpi {
+  background: #0b0f14;
+  border: 1px solid #1f2a37;
+  padding: 8px;
+  text-align: center;
+}
+
+.hydro-kpi-label {
+  font-size: 8px;
+  color: #4b5563;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.hydro-kpi-value {
+  font-size: 16px;
+  font-weight: bold;
+  color: #e6edf3;
+  line-height: 1;
+}
+
+.hydro-kpi-unit {
+  font-size: 8px;
+  color: #4b5563;
+  margin-top: 2px;
+}
+
+.hydro-kpi-value.surplus { color: #2ecc71; }
+.hydro-kpi-value.deficit { color: #ff3b3b; }
+
+.hydro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.hydro-col-title {
+  font-size: 9px;
+  color: #6ee7ff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+  border-bottom: 1px solid #1f2a37;
+  padding-bottom: 5px;
+}
+
+.hydro-region-bar {
+  margin-bottom: 7px;
+}
+
+.hydro-region-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #8aa5c7;
+  margin-bottom: 2px;
+}
+
+.hydro-region-name { color: #c9d1d9; }
+
+.hydro-region-chg {
+  font-size: 8px;
+}
+
+.hydro-bar-bg {
+  background: #0d1520;
+  height: 6px;
+  border: 1px solid #1a2535;
+}
+
+.hydro-bar-fill {
+  height: 100%;
+  transition: width 0.5s ease;
+  border-radius: 1px;
+}
+
+.hydro-balance-chart {
+  margin-top: 8px;
+  border-top: 1px solid #1f2a37;
+  padding-top: 8px;
+}
+
+.hydro-balance-title {
+  font-size: 9px;
+  color: #4b5563;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.hydro-balance-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 50px;
+  padding: 0 2px;
+}
+
+.hydro-month-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.hydro-month-fill {
+  width: 100%;
+  min-height: 2px;
+  border-radius: 1px 1px 0 0;
+  transition: height 0.5s ease;
+}
+
+.hydro-month-label {
+  font-size: 7px;
+  color: #2a3a50;
+  text-align: center;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  #layout {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+
+  .panel {
+    height: auto;
+    overflow: visible;
+  }
+
+  #globe-container {
+    height: 300px;
+  }
+}

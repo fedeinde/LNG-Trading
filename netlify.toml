@@ -1,0 +1,47 @@
+[build]
+  command = "npm install --include=dev && npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[dev]
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/world"
+  to = "/.netlify/functions/world"
+  status = 200
+
+[[redirects]]
+  from = "/api/weather"
+  to = "/.netlify/functions/weather"
+  status = 200
+
+[[redirects]]
+  from = "/api/shipping"
+  to = "/.netlify/functions/shipping"
+  status = 200
+
+[[redirects]]
+  from = "/api/energy"
+  to = "/.netlify/functions/energy"
+  status = 200
+
+[[redirects]]
+  from = "/api/market"
+  to = "/.netlify/functions/market"
+  status = 200
+
+[[redirects]]
+  from = "/api/commodities"
+  to = "/.netlify/functions/commodities"
+  status = 200
+
+[[redirects]]
+  from = "/api/eu-storage"
+  to = "/.netlify/functions/eu-storage"
+  status = 200
+
+[[redirects]]
+  from = "/api/hydrocarbons"
+  to = "/.netlify/functions/hydrocarbons"
+  status = 200
